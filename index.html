@@ -20,7 +20,7 @@ h1{margin:0;font-size:88px;line-height:1;letter-spacing:-.04em}
 h1 i{font-style:normal;color:var(--hot)}
 .sub{color:var(--mute);letter-spacing:.35em;font-size:12px;margin:6px 0 22px}
 #years{display:flex;justify-content:space-between;gap:2px;margin-bottom:14px}
-#years button{border:0;background:none;color:var(--mute);padding:8px 6px;font-weight:700;border-bottom:2px solid transparent;border-radius:0}
+#years button{border:0;background:none;color:var(--mute);padding:8px 3px;white-space:nowrap;font-weight:700;border-bottom:2px solid transparent;border-radius:0}
 #years button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--hot)}
 #wave{display:flex;align-items:center;gap:2px;height:40px;margin:8px 0 2px}
 #wave b{flex:1;background:var(--line);border-radius:2px}
@@ -37,7 +37,14 @@ h1 i{font-style:normal;color:var(--hot)}
 #plays{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px}
 #plays button{font-weight:700;padding:16px 4px}
 #hl{background:var(--hot);border-color:var(--hot);color:#1b0f0c}
-#random{width:100%;margin-top:8px;font-weight:700}
+#row2{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-top:8px;font-weight:700}
+#sub{display:flex;gap:6px;justify-content:center;margin:0 0 8px}
+#sub[hidden]{display:none}
+#sub button{padding:5px 10px;font-size:13px;border-radius:999px}
+#sub button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#1b0f0c;font-weight:700}
+#list.best{max-height:248px;margin-bottom:16px}
+#list li.head{padding:10px 12px 4px;color:var(--hot);font-size:12px;font-weight:700}
+.note{color:var(--mute);font-size:12px;margin:0 0 8px}
 label{display:block;color:var(--mute);font-size:13px;margin:10px 0}
 #store[hidden]{display:none}
 #store{display:inline-block;color:var(--ink);font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-decoration:none}
@@ -54,18 +61,20 @@ footer{color:var(--mute);font-size:12px;margin-top:20px}
 <h1 class="num">1<i>.</i>s</h1>
 <div class="sub">1초 플레이어</div>
 <nav id="years" aria-label="연도 선택"></nav>
+<div id="sub" hidden></div>
+<div id="top"></div>
 <div id="wave" aria-hidden="true"></div>
 <div id="time" class="num">0.0s</div>
 <div id="disc"><div id="art"></div></div>
 <p id="rank" class="num"></p><h2 id="title">랜덤 플레이를 눌러 시작하세요</h2><p id="artist"></p>
 <p id="msg" role="status"></p>
 <div id="plays"><button data-sec="1" disabled>▶ 1초</button><button data-sec="2" disabled>▶ 2초</button><button id="hl" data-sec="0" disabled>▶ 하이라이트 듣기</button></div>
-<button id="random">🔀 랜덤 플레이</button>
+<div id="row2"><button id="stop" disabled>■ 정지</button><button id="random">🔀 랜덤 플레이</button></div>
 <label><input type="checkbox" id="auto"> 하이라이트가 끝나면 다음 곡 랜덤 재생</label>
 <a id="store" target="_blank" rel="noopener" hidden>Apple Music에서 전곡 듣기</a>
 <input id="q" type="search" placeholder="제목·가수 검색 · 초성도 돼요" aria-label="곡 검색">
-<ol id="list"></ol>
-<footer>순위: 써클차트 연간 디지털 차트<br>음원 미리듣기: iTunes · Provided courtesy of iTunes</footer>
+<div id="bottom"><ol id="list"></ol></div>
+<footer>베스트의 연령대 구분은 통계가 아닌 추천 선곡이에요.<br>순위: 써클차트 연간 디지털 차트<br>음원 미리듣기: iTunes · Provided courtesy of iTunes</footer>
 </main>
 <script type="text/plain" data-year="2021">Celebrity~아이유 (IU);롤린 (Rollin')~브레이브걸스 (Brave Girls);Dynamite~방탄소년단;라일락~아이유 (IU);Next Level~aespa;Peaches (Feat. Daniel Caesar, Giveon)~Justin Bieber;Butter~방탄소년단;신호등~이무진;밤하늘의 별을(2020)~경서;바라만 본다~MSG워너비(M.O.M);헤픈 우연~헤이즈 (Heize);내 손을 잡아~아이유 (IU);잠이 오질 않네요~장범준;Lovesick Girls~BLACKPINK;Dun Dun Dance~오마이걸 (OH MY GIRL);운전만해 (We Ride)~브레이브걸스 (Brave Girls);취기를 빌려 (취향저격 그녀 X 산들)~산들;밝게 빛나는 별이 되어 비춰줄게~송이한;어떻게 이별까지 사랑하겠어, 널 사랑하는 거지~AKMU (악뮤);Blueming~아이유 (IU);Stay~The Kid LAROI;에잇 (Prod.&Feat. SUGA of BTS)~아이유 (IU);VVS (Feat. JUSTHIS) (Prod. GroovyRoom)~미란이 (Mirani);Savage Love (Laxed - Siren Beat) (BTS Remix)~Jawsh 685;Permission to Dance~방탄소년단;Weekend~태연 (TAEYEON);모든 날, 모든 순간 (Every day, Every Moment)~폴킴;ASAP~STAYC(스테이씨);흔들리는 꽃들 속에서 네 샴푸향이 느껴진거야~장범준;LOVE DAY (2021) (바른연애 길잡이 X 양요섭, 정은지)~양요섭;낙하 (with 아이유)~AKMU (악뮤);나랑 같이 걸을래 (바른연애 길잡이 X 적재)~적재;Life Goes On~방탄소년단;Timeless~SG 워너비;이제 나만 믿어요~임영웅;오래된 노래~스탠딩 에그(Standing Egg);작은 것들을 위한 시 (Boy With Luv) (Feat. Halsey)~방탄소년단;그날에 나는 맘이 편했을까~이예준;Dolphin~오마이걸 (OH MY GIRL);2002~Anne-Marie;OHAYO MY NIGHT~디핵 (D-Hack);사이렌 Remix (Feat. UNEDUCATED KID, Paul Blanco)~호미들;METEOR~창모 (CHANGMO);On The Ground~로제 (ROSE);봄날~방탄소년단;이 밤을 빌려 말해요 (바른연애 길잡이 X 10CM)~10CM;아로하~조정석;다정히 내 이름을 부르면~경서예지;Coin~아이유 (IU);멜로디~ASH ISLAND;추억은 만남보다 이별에 남아~정동하;힘든 건 사랑이 아니다~임창정;어푸 (Ah puh)~아이유 (IU);사실 나는 (Feat.전건호)~경서예지;비와 당신~이무진;별빛 같은 나의 사랑아~임영웅;상상더하기~라붐 (LABOUM);오늘도 빛나는 너에게 (To You My Light) (Feat.이라온)~마크툽 (Maktub);늦은 밤 너의 집 앞 골목길에서~노을;너의 번호를 누르고 (Prod. 영화처럼)~#안녕;Memories~Maroon 5;치맛바람 (Chi Mat Ba Ram)~브레이브걸스 (Brave Girls);좋아좋아~조정석;12:45 (Stripped)~Etham;Bad Habits~Ed Sheeran;Love poem~아이유 (IU);라라라~SG 워너비;Alcohol-Free~TWICE;How You Like That~BLACKPINK;어떻게 지내~오반 (OVAN);살짝 설렜어 (Nonstop)~오마이걸 (OH MY GIRL);안녕 (Hello)~조이 (JOY);내 마음이 움찔했던 순간 (취향저격 그녀 X 규현)~규현 (KYUHYUN);상상더하기~MSG워너비 TOP 8;Off My Face~Justin Bieber;마음을 드려요~아이유 (IU);하루만 더~빅마마 (BigMama);너를 만나~폴킴;나를 아는 사람~MSG워너비(정상동기);strawberry moon~아이유 (IU);DUMB DUMB~전소미;Dance Monkey~Tones And I;When We Disco (Duet with 선미)~박진영;Savage~aespa;내일이 오면 (Feat. 기리보이, BIG Naughty (서동현))~릴보이 (lIlBOI);사랑은 늘 도망가~임영웅;Queendom~레드벨벳(Red Velvet);Paris In The Rain~Lauv;마.피.아. In the morning~ITZY (있지);회전목마 (Feat. Zion.T, 원슈타인) (Prod. Slom)~sokodomo;시작~가호 (Gaho);My Universe~Coldplay;혼술하고 싶은 밤~벤 (Ben);아이와 나의 바다~아이유 (IU);우리 왜 헤어져야 해~신예영;그냥 안아달란 말야~다비치;Don't Start Now~Dua Lipa;고백 (바른연애 길잡이 X 허각)~허각;가을 우체국 앞에서~김대명;우린 어쩌다 헤어진 걸까~허각</script>
 <script type="text/plain" data-year="2022">LOVE DIVE~IVE (아이브);TOMBOY~i-dle (아이들);취중고백~김민석;사랑인가 봐~멜로망스(Melomance);사랑은 늘 도망가~임영웅;ELEVEN~IVE (아이브);봄여름가을겨울 (Still Life)~BIGBANG (빅뱅);That That (prod. & feat. SUGA of BTS)~싸이 (Psy);다정히 내 이름을 부르면~경서예지;정이라고 하자 (Feat. 10CM)~BIG Naughty (서동현);Feel My Rhythm~레드벨벳(Red Velvet);INVU~태연 (TAEYEON);신호등~이무진;Stay~The Kid LAROI;나의 X에게~경서;우리들의 블루스~임영웅;회전목마 (Feat. Zion.T, 원슈타인) (Prod. Slom)~sokodomo;Hype boy~NewJeans;After LIKE~IVE (아이브);그때 그 순간 그대로 (그그그)~WSG워너비 (가야G);GANADARA (Feat. 아이유)~박재범;Attention~NewJeans;드라마~아이유 (IU);다시 만날 수 있을까~임영웅;Next Level~aespa;LOVE me~BE'O (비오);너의 모든 순간~성시경;SMILEY (Feat. BIBI)~YENA(최예나);FEARLESS~LE SSERAFIM (르세라핌);strawberry moon~아이유 (IU);듣고 싶을까~MSG워너비(M.O.M);리무진 (Feat. MINO) (Prod. GRAY)~BE'O (비오);보고싶었어~WSG워너비 (4FIRE);새삥 (Prod. ZICO) (Feat. 호미들)~지코 (ZICO);내가 아니라도~주호;Weekend~태연 (TAEYEON);너를 생각해~주시크 (Joosiq);사건의 지평선~윤하;Dynamite~방탄소년단;눈이 오잖아 (Feat.헤이즈)~이무진;Pink Venom~BLACKPINK;That's Hilarious~Charlie Puth;모든 날, 모든 순간 (Every day, Every Moment)~폴킴;밤하늘의 별을(2020)~경서;Butter~방탄소년단;POP!~나연 (TWICE);Counting Stars (Feat. Beenzino)~BE'O (비오);바라만 본다~MSG워너비(M.O.M);그라데이션~10CM;언제나 사랑해~케이시 (Kassy);이제 나만 믿어요~임영웅;Celebrity~아이유 (IU);Step Back~GOT the beat;OHAYO MY NIGHT~디핵 (D-Hack);내 손을 잡아~아이유 (IU);라일락~아이유 (IU);Permission to Dance~방탄소년단;Savage~aespa;호랑수월가~탑현;abcdefu~GAYLE;MY BAG~i-dle (아이들);어떻게 이별까지 사랑하겠어, 널 사랑하는 거지~AKMU (악뮤);SNEAKERS~ITZY (있지);Dreams Come True~aespa;무지개~임영웅;FOREVER 1~소녀시대;Off My Face~Justin Bieber;Love story~볼빨간사춘기;Bad Habits~Ed Sheeran;문득~BE'O (비오);도깨비불 (Illusion)~aespa;RUN2U~STAYC(스테이씨);Blueming~아이유 (IU);만남은 쉽고 이별은 어려워 (Feat. Leellamarz) (Prod. TOIL)~베이식(Basick);My Universe~Coldplay;봄날~방탄소년단;아무래도 난~주시크 (Joosiq);고백~멜로망스(Melomance);Shut Down~BLACKPINK;Cookie~NewJeans;겨울잠~아이유 (IU);해요 (2022)~#안녕;헤픈 우연~헤이즈 (Heize);찰나가 영원이 될 때 (The Eternal Moment)~마크툽 (Maktub);Nxde~i-dle (아이들);롤린 (Rollin')~브레이브걸스 (Brave Girls);사이렌 Remix (Feat. UNEDUCATED KID, Paul Blanco)~호미들;Girls~aespa;ANTIFRAGILE~LE SSERAFIM (르세라핌);Rush Hour (Feat. j-hope of BTS)~크러쉬 (CRUSH);Dun Dun Dance~오마이걸 (OH MY GIRL);서랍~10CM;늦은 밤 헤어지긴 너무 아쉬워~케이시 (Kassy);스물다섯, 스물하나~자우림;낙하 (with 아이유)~AKMU (악뮤);Monologue~테이 (Tei);ZOOM~제시(Jessi);Christmas Tree~V;Left and Right (Feat. Jung Kook of BTS)~Charlie Puth;Can't Control Myself~태연 (TAEYEON)</script>
@@ -76,7 +85,7 @@ footer{color:var(--mute);font-size:12px;margin-top:20px}
 const SONGS=[];
 document.querySelectorAll('script[data-year]').forEach(s=>s.textContent.trim().split(';').forEach((row,i)=>{const[t,a]=row.trim().split('~');SONGS.push({y:s.dataset.year,r:i+1,t,a})}));
 const $=id=>document.getElementById(id),audio=new Audio();
-let year='2025',cur=null,limit=0,token=0,fails=0;
+let year='★베스트',bestYear='2025',cur=null,limit=0,token=0,fails=0;
 const cache={};
 let blocked=false;
 document.addEventListener('securitypolicyviolation',e=>{if(/itunes|apple|mzstatic/.test(e.blockedURI))blocked=true});
@@ -143,6 +152,8 @@ audio.onplaying=()=>{$('disc').classList.add('spin');cancelAnimationFrame(raf);c
 audio.onpause=()=>{$('disc').classList.remove('spin');clearTimeout(stopper)};
 audio.onwaiting=()=>clearTimeout(stopper);
 audio.onended=()=>{if(!limit&&$('auto').checked)random()};
+function halt(){limit=0;cancelAnimationFrame(raf);clearTimeout(stopper);audio.pause();if(audio.src)audio.currentTime=0;paint(0)}
+$('stop').onclick=halt;
 function play(sec){limit=sec;clearTimeout(stopper);audio.pause();audio.currentTime=0;
   audio.play().catch(()=>$('msg').textContent='재생이 막혔어요. 버튼을 한 번 더 눌러주세요.')}
 const buttons=[...document.querySelectorAll('[data-sec]')];
@@ -152,7 +163,7 @@ const iphone=/iPhone|iPod/.test(navigator.userAgent);
 buttons.forEach(b=>b.onclick=()=>play(+b.dataset.sec));
 async function select(song,auto){
   const mine=++token;cur=song;audio.pause();audio.removeAttribute('src');paint(0);
-  buttons.forEach(b=>b.disabled=true);$('store').hidden=true;$('art').style.backgroundImage='';
+  buttons.forEach(b=>b.disabled=true);$('stop').disabled=true;$('store').hidden=true;$('art').style.backgroundImage='';
   $('rank').textContent=song.y+'년 '+song.r+'위';$('title').textContent=song.t;$('artist').textContent=song.a;
   $('msg').textContent='음원을 찾는 중…';mark();
   let hit=DB[song.t+'|'+song.a];
@@ -168,13 +179,25 @@ async function select(song,auto){
   fails=0;audio.src=hit.previewUrl;
   $('art').style.backgroundImage='url("'+hit.artworkUrl100+'")';
   $('store').href=hit.trackViewUrl;$('store').hidden=false;
-  $('msg').textContent='재생 음원: '+hit.trackName+' — '+hit.artistName;
-  buttons.forEach(b=>b.disabled=false);
+  $('msg').textContent=(auto?'재생 음원: ':'재생 버튼을 눌러주세요 · ')+hit.trackName+' — '+hit.artistName;
+  buttons.forEach(b=>b.disabled=false);$('stop').disabled=false;
   if(auto)play(0)}
-const pool=()=>year==='전체'?SONGS:SONGS.filter(s=>s.y===year);
+const GROUPS=['20대가 잘 아는','30대가 잘 아는','40대가 잘 아는','모두가 아는'];
+const PICKS={
+'2025':['Whiplash|REBEL HEART|오늘만 I LOVE YOU|FAMOUS','HOME SWEET HOME|너에게 닿기를|HAPPY|like JENNIE','모르시나요|나는 반딧불|내게 사랑이 뭐냐고|사랑은 늘 도망가','APT.|Golden|Drowning'],
+'2024':['Supernova|Magnetic|첫 만남은|How Sweet','한 페이지가|예뻤어|To. X|SPOT!','너의 모든 순간|천상연|헤어지자 말해요|모래 알갱이','밤양갱|Love wins all|APT.'],
+'2023':['Ditto|I AM|퀸카|UNFORGIVEN','Love Lee|파이팅 해야지|주저하는 연인들|꽃','사랑은 늘 도망가|희재|London Boy|모든 날, 모든 순간','Hype boy|사건의 지평선|헤어지자 말해요'],
+'2022':['LOVE DIVE|TOMBOY|Attention|ANTIFRAGILE','취중고백|사랑인가 봐|That That|봄여름가을겨울','우리들의 블루스|다시 만날 수 있을까|스물다섯, 스물하나|너의 모든 순간','Hype boy|사건의 지평선|After LIKE'],
+'2021':['Next Level|ASAP|Butter|Lovesick Girls','롤린|라일락|신호등|Peaches','Timeless|이제 나만 믿어요|아로하|잠이 오질 않네요','Dynamite|Celebrity|낙하']};
+const BEST=Object.entries(PICKS).sort((a,b)=>b[0]-a[0]).flatMap(([y,groups])=>groups.flatMap((names,g)=>names.split('|').map(n=>{
+  const list=SONGS.filter(s=>s.y===y);
+  return {song:list.find(s=>s.t===n)||list.find(s=>s.t.startsWith(n)),y,g,n}})));
+const isBest=()=>year==='★베스트';
+const bestRows=()=>BEST.filter(x=>x.song&&(bestYear==='전체'||x.y===bestYear));
+const pool=()=>isBest()?bestRows().map(x=>x.song):year==='전체'?SONGS:SONGS.filter(s=>s.y===year);
 let bag=[],bagYear;
 function random(){
-  if(bagYear!==year||!bag.length){bagYear=year;const ready=pool().filter(x=>DB[x.t+'|'+x.a]);bag=(iphone&&ready.length?ready:pool()).slice()}
+  if(bagYear!==year+bestYear||!bag.length){bagYear=year+bestYear;const ready=pool().filter(x=>DB[x.t+'|'+x.a]);bag=(iphone&&ready.length?ready:pool()).slice()}
   const s=bag.splice(Math.floor(Math.random()*bag.length),1)[0];select(s,true)}
 $('random').onclick=()=>{fails=0;random()};
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
@@ -183,13 +206,25 @@ function mark(){[...$('list').querySelectorAll('button')].forEach(b=>b.setAttrib
 function render(){
   const q=norm($('q').value)||$('q').value.replace(/\s/g,''),isCho=/^[ㄱ-ㅎ]+$/.test(q);
   const rows=pool().filter(s=>{if(!q)return true;const h=s.t+' '+s.a;return isCho?cho(h.replace(/\s/g,'')).includes(q):norm(h).includes(q)});
-  $('list').replaceChildren(...rows.map(s=>{const li=document.createElement('li'),b=document.createElement('button'),r=document.createElement('span'),d=document.createElement('div'),a=document.createElement('small');
-    r.className='num';r.textContent=(year==='전체'?s.y.slice(2)+'·':'')+s.r;d.textContent=s.t;a.textContent=s.a;d.appendChild(a);b.append(r,d);b.song=s;b.onclick=()=>{select(s,true);scrollTo({top:0,behavior:'smooth'})};li.appendChild(b);return li}));
+  const items=[];let last='';
+  const meta=isBest()?bestRows().filter(x=>rows.includes(x.song)):rows.map(song=>({song}));
+  meta.forEach((x,i)=>{const s=x.song,li=document.createElement('li'),b=document.createElement('button'),r=document.createElement('span'),d=document.createElement('div'),a=document.createElement('small');
+    if(isBest()){const head=(bestYear==='전체'?x.y+'년 · ':'')+GROUPS[x.g];
+      if(head!==last){last=head;const h=document.createElement('li');h.className='head';h.textContent=head;items.push(h)}}
+    r.className='num';r.textContent=(year==='전체'||(isBest()&&bestYear==='전체')?s.y.slice(2)+'·':'')+s.r+(isBest()?'위':'');
+    d.textContent=s.t;a.textContent=s.a;d.appendChild(a);b.append(r,d);b.song=s;
+    b.onclick=()=>{select(s,false);$('top').scrollIntoView({behavior:'smooth'})};li.appendChild(b);items.push(li)});
+  $('list').replaceChildren(...items);
   if(!rows.length)$('list').innerHTML='<li style="padding:14px;color:var(--mute)">검색 결과가 없어요. 다른 연도나 전체를 선택해보세요.</li>';
   mark()}
-['전체','2025','2024','2023','2022','2021'].forEach(y=>{const b=document.createElement('button');b.textContent=y;b.setAttribute('aria-pressed',y===year);
-  b.onclick=()=>{year=y;[...$('years').children].forEach(c=>c.setAttribute('aria-pressed',c===b));render()};$('years').appendChild(b)});
+function layout(){
+  $('sub').hidden=!isBest();$('list').classList.toggle('best',isBest());
+  $(isBest()?'top':'bottom').appendChild($('list'));render()}
+function chips(box,values,get,set){values.forEach(v=>{const b=document.createElement('button');b.textContent=v;b.setAttribute('aria-pressed',v===get());
+  b.onclick=()=>{set(v);[...box.children].forEach(c=>c.setAttribute('aria-pressed',c===b));$('q').value='';layout()};box.appendChild(b)})}
+chips($('years'),['★베스트','전체','2025','2024','2023','2022','2021'],()=>year,v=>year=v);
+chips($('sub'),['2025','2024','2023','2022','2021','전체'],()=>bestYear,v=>bestYear=v);
 $('q').oninput=render;
-render();paint(0);
+layout();paint(0);
 </script>
 </body></html>
