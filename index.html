@@ -39,6 +39,7 @@ h1 i{font-style:normal;color:var(--hot)}
 #hl{background:var(--hot);border-color:var(--hot);color:#1b0f0c}
 #random{width:100%;margin-top:8px;font-weight:700}
 label{display:block;color:var(--mute);font-size:13px;margin:10px 0}
+#store[hidden]{display:none}
 #store{display:inline-block;color:var(--ink);font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-decoration:none}
 #q{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:22px}
 #list{list-style:none;margin:8px 0;padding:0;max-height:360px;overflow:auto;text-align:left;background:var(--card);border-radius:12px}
@@ -145,17 +146,23 @@ audio.onended=()=>{if(!limit&&$('auto').checked)random()};
 function play(sec){limit=sec;clearTimeout(stopper);audio.pause();audio.currentTime=0;
   audio.play().catch(()=>$('msg').textContent='재생이 막혔어요. 버튼을 한 번 더 눌러주세요.')}
 const buttons=[...document.querySelectorAll('[data-sec]')];
+let DB={};
+fetch('previews.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(d=>DB=d).catch(()=>{});
+const iphone=/iPhone|iPod/.test(navigator.userAgent);
 buttons.forEach(b=>b.onclick=()=>play(+b.dataset.sec));
 async function select(song,auto){
   const mine=++token;cur=song;audio.pause();audio.removeAttribute('src');paint(0);
   buttons.forEach(b=>b.disabled=true);$('store').hidden=true;$('art').style.backgroundImage='';
   $('rank').textContent=song.y+'년 '+song.r+'위';$('title').textContent=song.t;$('artist').textContent=song.a;
   $('msg').textContent='음원을 찾는 중…';mark();
-  let hit;
-  try{hit=await find(song)}catch(e){if(mine===token)$('msg').textContent=
-    blocked||location.protocol.startsWith('http')&&/claude/.test(location.hostname)||self!==top
-    ?'이 미리보기 화면에서는 음원 연결이 차단돼요. 파일을 내려받아 크롬에서 직접 열어주세요.'
-    :'Apple 음원 서버에 연결하지 못했어요 ('+e.message+'). 광고 차단 확장을 끄거나 잠시 뒤 곡을 다시 눌러주세요.';return}
+  let hit=DB[song.t+'|'+song.a];
+  if(!hit){
+    if(iphone){$('msg').textContent='이 곡은 아직 휴대폰용 음원이 준비되지 않았어요. 다른 곡을 골라주세요.';if(auto&&++fails<8)setTimeout(()=>{if(mine===token)random()},1200);return}
+    try{hit=await find(song)}catch(e){if(mine===token)$('msg').textContent=
+      blocked||self!==top
+      ?'이 미리보기 화면에서는 음원 연결이 차단돼요. 브라우저에서 직접 열어주세요.'
+      :'Apple 음원 서버에 연결하지 못했어요 ('+e.message+'). 잠시 뒤 곡을 다시 눌러주세요.';return}
+  }
   if(mine!==token)return;
   if(!hit){$('msg').textContent='iTunes에서 이 곡의 미리듣기를 찾지 못했어요.';if(auto&&++fails<4)setTimeout(()=>{if(mine===token)random()},3000);return}
   fails=0;audio.src=hit.previewUrl;
@@ -167,7 +174,7 @@ async function select(song,auto){
 const pool=()=>year==='전체'?SONGS:SONGS.filter(s=>s.y===year);
 let bag=[],bagYear;
 function random(){
-  if(bagYear!==year||!bag.length){bagYear=year;bag=pool().slice()}
+  if(bagYear!==year||!bag.length){bagYear=year;const ready=pool().filter(x=>DB[x.t+'|'+x.a]);bag=(iphone&&ready.length?ready:pool()).slice()}
   const s=bag.splice(Math.floor(Math.random()*bag.length),1)[0];select(s,true)}
 $('random').onclick=()=>{fails=0;random()};
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
